@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { TextInput, PasswordInput, Button, Paper, Title, Text, Group, LoadingOverlay, Stack } from "@mantine/core";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase/config";
+import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from "react-router-dom";
 import { notify } from "../utils/notify";
 import { IconMail, IconLock, IconArrowRight } from "@tabler/icons-react";
@@ -12,6 +11,7 @@ const Signup = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
+  const { signup } = useAuth();
   const navigate = useNavigate();
 
   const handleSignup = async () => {
@@ -32,8 +32,8 @@ const Signup = () => {
 
     setLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      notify("Success", "Account created successfully!", "green");
+      await signup(email, password);
+      notify("Success", "Account created successfully! Please check your email for verification.", "green");
       navigate("/");
     } catch (error) {
       notify("Error", error.message, "red");
@@ -60,7 +60,7 @@ const Signup = () => {
         p="lg"
         shadow="lg" 
         radius="lg" 
-        w={350} // Same fixed width as login
+        w={350}
         style={{
           background: 'rgba(255, 255, 255, 0.1)',
           backdropFilter: 'blur(20px)',
@@ -243,10 +243,7 @@ const Signup = () => {
               style={{
                 color: 'white',
                 fontWeight: 600,
-                fontSize: '14px',
-                '&:hover': {
-                  background: 'rgba(255, 255, 255, 0.1)'
-                }
+                fontSize: '14px'
               }}
             >
               Sign In

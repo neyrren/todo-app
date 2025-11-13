@@ -1,10 +1,10 @@
 import { Container, Title, Paper, Box } from "@mantine/core";
 import { AddTodoForm } from "../components/AddTodoForm";
 import { TodoList } from "../components/TodoList";
-import { useTodoAlarms } from "../hooks/useTodoAlarms";
+
 
 const Dashboard = () => {
-  useTodoAlarms();
+ 
 
   return (
     <Container size="md" style={{ 

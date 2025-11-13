@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { TextInput, PasswordInput, Button, Paper, Title, Text, Group, LoadingOverlay, Stack } from "@mantine/core";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase/config";
+import { useAuth } from '../hooks/useAuth';
 import { useNavigate } from "react-router-dom";
 import { notify } from "../utils/notify";
 import { IconMail, IconLock, IconArrowRight } from "@tabler/icons-react";
@@ -11,6 +10,7 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleLogin = async () => {
@@ -21,7 +21,7 @@ const Login = () => {
 
     setLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await login(email, password);
       notify("Welcome back!", "You have successfully logged in", "green");
       navigate("/");
     } catch (error) {
@@ -49,7 +49,7 @@ const Login = () => {
         p="lg"
         shadow="lg" 
         radius="lg" 
-        w={350} // Fixed width - not responsive
+        w={350}
         style={{
           background: 'rgba(255, 255, 255, 0.1)',
           backdropFilter: 'blur(20px)',
@@ -189,28 +189,13 @@ const Login = () => {
               style={{
                 color: 'white',
                 fontWeight: 600,
-                fontSize: '14px',
-                '&:hover': {
-                  background: 'rgba(255, 255, 255, 0.1)'
-                }
+                fontSize: '14px'
               }}
             >
               Sign Up
             </Button>
           </Group>
         </Stack>
-
-        <div style={{ 
-          marginTop: 25,
-          padding: 15, 
-          background: 'rgba(255, 255, 255, 0.05)', 
-          borderRadius: '8px',
-          border: '1px solid rgba(255, 255, 255, 0.1)'
-        }}>
-          <Text color="white" size="xs" align="center" style={{ opacity: 0.6, lineHeight: 1.4 }}>
-            Demo: test@example.com / password123
-          </Text>
-        </div>
       </Paper>
     </div>
   );
