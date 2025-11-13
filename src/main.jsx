@@ -4,7 +4,7 @@ import App from "./App.jsx";
 
 import { MantineProvider, createTheme } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthProvider.jsx";
 
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
@@ -20,18 +20,9 @@ const theme = createTheme({
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <MantineProvider 
-      theme={theme} 
-      withGlobalStyles 
-      withNormalizeCSS
-      defaultColorScheme="light"
-    >
-      <AuthProvider>
-        <Notifications 
-          position="top-center" 
-          zIndex={1000}
-          containerWidth={400}
-        />
+    <MantineProvider theme={theme} withGlobalStyles withNormalizeCSS defaultColorScheme="light">
+      <AuthProvider> {/* Updated to AuthProvider */}
+        <Notifications position="top-right" />
         <App />
       </AuthProvider>
     </MantineProvider>
