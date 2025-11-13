@@ -3,19 +3,10 @@ import { Checkbox, Group, Text, ActionIcon, Paper } from "@mantine/core";
 import { IconTrash, IconBell } from "@tabler/icons-react";
 
 const TodoItem = ({ todo, onToggle, onDelete }) => {
-  // Fix date handling
+  // Fix date handling for Supabase
   const getDueDate = () => {
-    if (!todo.dueAt) return null;
-    
-    // Handle both Firestore timestamp and regular Date
-    if (todo.dueAt?.seconds) {
-      return new Date(todo.dueAt.seconds * 1000);
-    } else if (todo.dueAt instanceof Date) {
-      return todo.dueAt;
-    } else if (typeof todo.dueAt === 'string') {
-      return new Date(todo.dueAt);
-    }
-    return null;
+    if (!todo.due_at) return null;
+    return new Date(todo.due_at);
   };
 
   const dueDate = getDueDate();
@@ -69,7 +60,7 @@ const TodoItem = ({ todo, onToggle, onDelete }) => {
               fw={500}
               style={{ 
                 textDecoration: todo.completed ? "line-through" : "none",
-                color: todo.completed ? '#718096' : '#2d3748', // Better color contrast
+                color: todo.completed ? '#718096' : '#2d3748',
                 opacity: todo.completed ? 0.7 : 1
               }}
             >

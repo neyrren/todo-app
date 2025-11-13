@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import { Group, TextInput, Button, Stack, Paper } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
 import { IconPlus } from "@tabler/icons-react";
-import { useAuth } from "../context/AuthContext";
+import { supabase } from "../supabase/client";
 import { notify } from "../utils/notify";
+import { useAuth } from '../hooks/useAuth';
 
 export const AddTodoForm = () => {
   const [text, setText] = useState("");
@@ -17,35 +18,24 @@ export const AddTodoForm = () => {
     setLoading(true);
     
     try {
-      // Get existing todos
-      const storedTodos = localStorage.getItem(`todos-${user.uid}`);
-      const todos = storedTodos ? JSON.parse(storedTodos) : [];
-      
-      // Create new todo
-      const newTodo = {
-        id: Date.now().toString(),
-        text: text.trim(),
-        completed: false,
-        createdAt: new Date().toISOString(),
-        userId: user.uid,
-        dueAt: dueAt ? dueAt.toISOString() : null
-      };
-      
-      // Save to localStorage
-      const updatedTodos = [newTodo, ...todos];
-      localStorage.setItem(`todos-${user.uid}`, JSON.stringify(updatedTodos));
-      
-      // Clear form
+      // Insert the todo without expecting data back
+      const { error } = await supabase
+        .from('todos')
+        .insert({
+          text: text.trim(),
+          due_at: dueAt,
+          user_id: user.id
+        });
+
+      if (error) throw error;
+
       setText("");
       setDueAt(null);
       notify("Success", "Task added successfully!", "green");
       
-      // Refresh the page to show new todo
-      window.dispatchEvent(new Event('storage'));
-      
     } catch (err) {
       console.error("Error adding task:", err);
-      notify("Error", "Failed to add task", "red");
+      notify("Error", "Failed to add task: " + err.message, "red");
     } finally {
       setLoading(false);
     }
@@ -57,6 +47,8 @@ export const AddTodoForm = () => {
     }
   };
 
+  const canSubmit = text.trim() && !loading;
+
   return (
     <Paper 
       p="lg" 
@@ -67,6 +59,7 @@ export const AddTodoForm = () => {
         backdropFilter: 'blur(10px)',
         border: '1px solid rgba(255, 255, 255, 0.3)'
       }}
+      className="fade-in"
     >
       <Stack gap="md">
         <Group style={{ width: "100%" }} wrap="nowrap" gap="sm">
@@ -90,6 +83,9 @@ export const AddTodoForm = () => {
                 fontWeight: 500,
                 '&:focus': {
                   borderBottomColor: '#38bdf8',
+                },
+                '&:disabled': {
+                  opacity: 0.6
                 }
               }
             }}
@@ -97,11 +93,13 @@ export const AddTodoForm = () => {
           <Button 
             onClick={handleAdd}
             loading={loading}
-            disabled={!text.trim() || loading}
+            disabled={!canSubmit}
             leftSection={<IconPlus size={16} />}
             size="md"
             style={{
-              background: 'linear-gradient(45deg, #667eea, #764ba2)',
+              background: canSubmit 
+                ? 'linear-gradient(45deg, #667eea, #764ba2)'
+                : '#e2e8f0',
               border: 'none',
               flexShrink: 0
             }}
@@ -117,6 +115,18 @@ export const AddTodoForm = () => {
           size="sm"
           disabled={loading}
           clearable
+          styles={{
+            input: {
+              background: 'rgba(255, 255, 255, 0.9)',
+              border: '1px solid #e2e8f0',
+              '&:focus': {
+                borderColor: '#38bdf8',
+              },
+              '&:disabled': {
+                opacity: 0.6
+              }
+            }
+          }}
         />
       </Stack>
     </Paper>
