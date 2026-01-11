@@ -25,19 +25,4 @@ The **To-Do List Web Application** is a simple and efficient tool that helps use
 
 ## 🛠️ Technologies Used
 **Frontend**
-- HTML  
-- CSS  
-- JavaScript  
-
-**Backend** (optional)
-- Django / Flask / Node.js  
-
-**Database** (optional)
-- SQLite / MySQL / Local Storage  
-
----
-
-## ⚙️ Installation
-1. Clone the repository
-```bash
-git clone https://github.com/your-username/todo-app.git
+- React js 
