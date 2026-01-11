@@ -1,16 +1,43 @@
-# React + Vite
+# ✅ To-Do List Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Description
+The **To-Do List Web Application** is a simple and efficient tool that helps users organize tasks, manage daily activities, and improve productivity. Users can create, update, complete, and delete tasks through an easy-to-use interface.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🎯 Objectives
+- Help users manage tasks effectively  
+- Improve productivity and time management  
+- Provide a simple and user-friendly task manager  
+- Allow tracking of completed and pending tasks  
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
+- Add new tasks  
+- Edit existing tasks  
+- Mark tasks as completed  
+- Delete tasks  
+- View pending and completed tasks  
+- Responsive design for all devices  
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Technologies Used
+**Frontend**
+- HTML  
+- CSS  
+- JavaScript  
+
+**Backend** (optional)
+- Django / Flask / Node.js  
+
+**Database** (optional)
+- SQLite / MySQL / Local Storage  
+
+---
+
+## ⚙️ Installation
+1. Clone the repository
+```bash
+git clone https://github.com/your-username/todo-app.git
